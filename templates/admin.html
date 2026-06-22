@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Royal Cuts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">Royal Cuts</a>
+        <nav class="site-nav visible">
+            <a href="{{ url_for('home') }}">Website</a>
+           <header>
+    <a href="{{ url_for('admin_logout') }}" class="logout-btn">
+        Logout
+    </a>
+</header>
+        </nav>
+    </header>
+
+    <main class="admin-page">
+        <section class="admin-top">
+            <div>
+                <span class="eyebrow">Management</span>
+                <h1>Appointments</h1>
+            </div>
+            <form class="search-form" action="{{ url_for('admin') }}" method="GET">
+                <input type="search" name="search" placeholder="Search name or phone" value="{{ search }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <p class="message {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.name }}</td>
+                            <td>{{ appointment.phone }}</td>
+                            <td>{{ appointment.service }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>{{ appointment.created_at }}</td>
+                            <td>
+                                <form action="{{ url_for('delete_appointment', appointment_id=appointment.id) }}" method="POST" onsubmit="return confirm('Delete this appointment?');">
+                                    <button class="delete-btn" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="empty-state">No appointments found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section id="reviews-admin" class="admin-reviews">
+            <div class="admin-section-heading">
+                <span class="eyebrow">Website Feedback</span>
+                <h2>Reviews</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Stars</th>
+                            <th>Comment</th>
+                            <th>Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for review in reviews %}
+                            <tr>
+                                <td>{{ review.id }}</td>
+                                <td>{{ review.name }}</td>
+                                <td class="admin-stars">
+                                    {% for star in range(review.rating) %}★{% endfor %}{% for star in range(5 - review.rating) %}☆{% endfor %}
+                                </td>
+                                <td>{{ review.comment }}</td>
+                                <td>{{ review.created_at }}</td>
+                                <td>
+                                    <form action="{{ url_for('delete_review', review_id=review.id) }}" method="POST" onsubmit="return confirm('Delete this review?');">
+                                        <button class="delete-btn" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="empty-state">No reviews found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

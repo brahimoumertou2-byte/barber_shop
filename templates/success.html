@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | Royal Cuts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="success-page">
+    <main class="success-card">
+        <span class="eyebrow">Confirmed</span>
+        <h1>Thank you, {{ name }}.</h1>
+        <p>Your appointment request for {{ appointment_date }} has been saved successfully.</p>
+        <div class="hero-actions centered">
+            <a class="btn btn-primary" href="{{ url_for('home') }}">Back Home</a>
+        </div>
+    </main>
+</body>
+</html>
